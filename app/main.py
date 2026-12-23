@@ -1,9 +1,12 @@
 import hashlib, secrets, uuid
 from typing import Literal
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+from app.api import router
 from app.db import connect
 from app.rules import normalise_allergens
+from app.service import ServiceError
 
 app = FastAPI(title="Twiggy Commerce API")
 
@@ -50,3 +53,12 @@ def eval_token(profile: EvalProfile):
             [uuid.uuid4(), hash_token(token), profile.diet, allergens,
              place["city"], place["lat"], place["lng"], profile.budget])
     return {"token": token}
+
+
+@app.exception_handler(ServiceError)
+def service_error(request, e):
+    status = 404 if e.code == "NOT_FOUND" else 409
+    return JSONResponse({"code": e.code, "message": e.message}, status)
+
+
+app.include_router(router)

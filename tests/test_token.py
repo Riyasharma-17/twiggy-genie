@@ -5,7 +5,8 @@ if not os.getenv("DATABASE_URL"):
     pytest.skip("needs DATABASE_URL (use a test database)", allow_module_level=True)
 
 from fastapi.testclient import TestClient
-from app.main import app, user_for_token
+from app.auth import user_for_token
+from app.main import app
 from app.seed import seed
 
 seed()

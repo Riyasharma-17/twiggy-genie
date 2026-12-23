@@ -1,14 +1,39 @@
-import hashlib, secrets, uuid
+import contextlib, secrets, uuid
 from typing import Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+from mcp.server.transport_security import TransportSecuritySettings
+from starlette.concurrency import run_in_threadpool
 from app.api import router
+from app.auth import hash_token, user_for_token
+from app.mcp_server import mcp
 from app.db import connect
 from app.rules import normalise_allergens
 from app.service import ServiceError
 
-app = FastAPI(title="Twiggy Commerce API")
+# Bearer tokens protect /mcp; the SDK's localhost-only host check would reject the Render domain
+mcp_app = mcp.streamable_http_app(
+    stateless_http=True, json_response=True,
+    transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
+
+
+@contextlib.asynccontextmanager
+async def lifespan(app):
+    async with mcp.session_manager.run():
+        yield
+
+
+app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def mcp_auth(request, call_next):
+    if request.url.path.startswith("/mcp"):
+        scheme, _, token = request.headers.get("authorization", "").partition(" ")
+        if scheme.lower() != "bearer" or not await run_in_threadpool(user_for_token, token):
+            return JSONResponse({"error": "invalid token"}, 401, {"WWW-Authenticate": "Bearer"})
+    return await call_next(request)
 
 
 class EvalProfile(BaseModel):
@@ -16,16 +41,6 @@ class EvalProfile(BaseModel):
     allergens: list[str] = []
     city: str
     budget: int = Field(gt=0)
-
-
-def hash_token(token):
-    return hashlib.sha256(token.encode()).hexdigest()  # raw token is never stored
-
-
-def user_for_token(token):
-    with connect() as db:
-        return db.execute("SELECT * FROM users WHERE token_hash = %s",
-                          [hash_token(token)]).fetchone()
 
 
 @app.get("/health")
@@ -62,3 +77,4 @@ def service_error(request, e):
 
 
 app.include_router(router)
+app.router.routes.extend(mcp_app.routes)

@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel
 from app import service
+from app.auth import user_for_token
 
 
 def current_user(authorization: str = Header("")):
-    from app.main import user_for_token
     scheme, _, token = authorization.partition(" ")
     user = user_for_token(token) if scheme.lower() == "bearer" and token else None
     if not user:

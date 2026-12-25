@@ -1,11 +1,12 @@
 import contextlib, secrets, uuid
 from typing import Literal
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.concurrency import run_in_threadpool
 from app.api import router
+from app.web import router as web_router
 from app.auth import hash_token, user_for_token
 from app.mcp_server import mcp
 from app.db import connect
@@ -78,3 +79,9 @@ def service_error(request, e):
 
 app.include_router(router)
 app.router.routes.extend(mcp_app.routes)
+app.include_router(web_router)
+
+
+@app.get("/")
+def home():
+    return FileResponse("static/index.html")

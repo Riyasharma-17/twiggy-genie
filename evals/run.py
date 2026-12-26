@@ -81,7 +81,7 @@ for case in json.load(open("data/intents.json"))[:args.limit]:
            "tokens": sum(t for _, t in llm.USAGE[used:]), "reply": reply}
     results.append(row)
     print(row["id"], "PASS" if row["passed"] else f"FAIL {failed}", calls, "calls", row["seconds"], "s", flush=True)
-    json.dump(results, open("evals/results.json", "w"), indent=2, ensure_ascii=False)
+    json.dump(results, open("evals/results.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     time.sleep(args.delay)
 
 n = len(results)
@@ -96,6 +96,6 @@ report = f"""Models used: {", ".join(sorted({m for m, _ in llm.USAGE})) or "none
 | Average tokens | {avg("tokens"):.0f} |
 | API cost | ₹0 (free tier or local) |
 """
-open("evals/RESULTS.md", "w").write(report)
+open("evals/RESULTS.md", "w", encoding="utf-8").write(report)
 print(report)
 server.should_exit = True

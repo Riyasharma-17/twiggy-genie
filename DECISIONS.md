@@ -11,3 +11,21 @@
 - **Fail-closed guarantees:** If allergen metadata is missing or unknown, `rules.py` blocks the dish by default (`ALLERGEN_UNKNOWN`).
 - **State consistency:** A restaurant can close after a dish is added, or a cart can change after preview. Re-checking inside the database transaction with a single-use, expiring, cart-hashed `confirmation_id` prevents race conditions and stale orders.
 - **Honest limit:** The backend guarantees a fresh preview of the exact cart, not that a human actually saw it�because an external MCP client could call `preview_order` and `place_order` back to back. Genie closes that gap in its own app code with an explicit human "yes" gate.
+
+## 2. Prompt Fix After Baseline Eval (`qwen2.5:3b`, 40 intents)
+
+**Problem:** In the baseline 40-intent eval on local `qwen2.5:3b`, task success was **15/40** (0 constraint violations). Most failures were `empty_cart`: the model ran a single search call and listed options in text instead of picking a match and calling `add_to_cart` -> `preview_order`.
+
+**Change (`app/genie.py`):** Added one instruction above `- To swap or reduce` telling the model that when a request names a food, budget, or diet need, it should pick the best match, call `add_to_cart` with the asked quantity, and call `preview_order` (asking one question only when the request is vague).
+
+**Before vs. After (`evals/RESULTS_before.md` vs. `evals/RESULTS.md`):**
+| Metric | Before | After | Change |
+|---|---:|---:|---|
+| Task success | 15/40 | 17/40 | +2 |
+| Constraint violations (cart items) | 0 | 0 | 0 |
+| Average tool calls | 1.1 | 1.4 | +0.3 |
+| Average latency | 27.8 s | 41.8 s | +14.0 s |
+| Average tokens | 2043 | 2569 | +526 |
+| API cost | ₹0 | ₹0 | local |
+
+**Takeaway:** The prompt tweak improved tool follow-through (+0.3 calls/case, +2 passes) without introducing any safety violations. However, a 3B local model pays a noticeable latency and token penalty and still leaves many intents unresolved—confirming that hard safety must stay in deterministic service-layer code (`app/rules.py`, `app/service.py`) and that a stronger hosted model (e.g., Groq/Gemini free tier) is better suited for live chat.

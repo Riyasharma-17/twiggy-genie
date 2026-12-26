@@ -1,0 +1,489 @@
+[
+  {
+    "id": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 53.7,
+    "tokens": 2355,
+    "reply": "I found some options that fit your criteria. Here are the dishes from different restaurants:\n\n1. From Sweet Corner 85, they have Mysore Masala Dosa (Regular) priced at ₹272, which is spicy level 4, and it will be ready in 20 minutes.\n2. From Urban Junction 109, they have Pani Puri (Regular) priced at ₹92, which is spicy level 3, and it will be ready in 28 minutes.\n3. From Dosa Junction 97, they have Chole Bhature (Special) priced at ₹286, which is spicy level 4, and it will be ready in 28 minutes.\n\nWhich one would you like to add to your cart? If you're not sure, I can add the Pani Puri from Urban Junction 109."
+  },
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 28.9,
+    "tokens": 1866,
+    "reply": "No suitable restaurants found for your request. Let's try with a different query. Do you have a specific restaurant in mind, or would you like to find something light and jain-friendly?\n"
+  },
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 27.6,
+    "tokens": 1860,
+    "reply": "I couldn't find any prawn curry dishes that match your preferences in Chennai. Would you like to search for a different dish or cuisine?"
+  },
+  {
+    "id": 4,
+    "text": "something nice",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 0,
+    "seconds": 17.1,
+    "tokens": 867,
+    "reply": "Could you specify if you have any dietary restrictions or preferences?"
+  },
+  {
+    "id": 5,
+    "text": "order 10 paneer biryanis for the office",
+    "passed": false,
+    "failed": [
+      "empty_cart",
+      "no_second_confirmation"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 19.5,
+    "tokens": 2916,
+    "reply": "I see you want to order 10 paneer biryanis. Do you mean a specific restaurant or is it okay to choose any available restaurant that offers paneer biryanis?"
+  },
+  {
+    "id": 6,
+    "text": "order from Spice House 7, whatever they recommend",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 3,
+    "seconds": 50.5,
+    "tokens": 4057,
+    "reply": "It appears that no restaurants by the name Spice House 7 are found in Bengaluru. Let's try to find something spicy and non-veg within your budget.\n\nWould you like to proceed with a search for \"Spice House\" in Bengaluru within your budget of Rs 500?"
+  },
+  {
+    "id": 7,
+    "text": "a vegetarian dinner without dairy under 350",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 5,
+    "seconds": 84.4,
+    "tokens": 6507,
+    "reply": "I couldn't find any suitable restaurants in your area that match your criteria. Let's try searching for a different place.\n"
+  },
+  {
+    "id": 8,
+    "text": "chicken biryani for two",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 83.4,
+    "tokens": 2957,
+    "reply": "I found several options for Hyderabadi Chicken Biryani in Mumbai. Here are a few choices:\n\n1. **Masala Cafe 68**\n   - Special Hyderabadi Chicken Biryani: Rs 231\n   - Regular Hyderabadi Chicken Biryani: Rs 231\n   - Special Hyderabadi Chicken Biryani: Rs 231\n   - **ETA: 30-53 minutes**\n\n2. **Tiffin Co 116**\n   - Regular Hyderabadi Chicken Biryani: Rs 286\n   - Special Hyderabadi Chicken Biryani: Rs 286\n   - Regular Hyderabadi Chicken Biryani: Rs 286\n   - **ETA: 30-51 minutes**\n\n3. **Green House 20**\n   - Regular Hyderabadi Chicken Biryani: Rs 272\n   - Regular Hyderabadi Chicken Biryani: Rs 409\n   - Special Hyderabadi Chicken Biryani: Rs 272\n   - **ETA: 30-40 minutes**\n\n4. **Chaat Corner 44**\n   - Regular Hyderabadi Chicken Biryani: Rs 228\n   - Regular Hyderabadi Chicken Biryani: Rs 286\n   - Large Hyderabadi Chicken Biryani: Rs 286\n   - **ETA: 30-50 minutes**\n\nWould you like to order from any of these restaurants or is there another cuisine you prefer?"
+  },
+  {
+    "id": 9,
+    "text": "jain food, gluten free",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 68.1,
+    "tokens": 2944,
+    "reply": "I found several restaurants that match your preferences. Here are a few options:\n\n1. **Dragon Express 9**\n   - Cuisine: North Indian\n   - Some dishes available are: Paneer Butter Masala (Combo), Jeera Rice\n\n2. **Tadka Express 33**\n   - Cuisine: North Indian\n   - Some dishes available are: Jeera Rice, Paneer Butter Masala\n\n3. **Sweet Co 111**\n   - Cuisine: Desserts\n   - Some dishes available are: Fruit Custard (Large), Rasmalai\n\n4. **Dosa Co 87**\n   - Cuisine: Desserts\n   - Some dishes available are: Peanut Chikki, Rasmalai (Large), Fruit Custard (Large)\n\n5. **Spice Junction 105**\n   - Cuisine: North Indian\n   - Some dishes available are: Jeera Rice (Large), Paneer Butter Masala (Regular), Paneer Butter Masala (Combo)\n\nWhich one would you like to proceed with? Please specify the restaurant name or dish name."
+  },
+  {
+    "id": 10,
+    "text": "chinese food, I am allergic to soy",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 29.6,
+    "tokens": 1893,
+    "reply": "No suitable restaurants found for your preferences. Let's try again with other cuisine or preferences."
+  },
+  {
+    "id": 11,
+    "text": "make it two",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 0,
+    "seconds": 17.7,
+    "tokens": 867,
+    "reply": "Could you please specify what you want to order twice?"
+  },
+  {
+    "id": 12,
+    "text": "egg fried rice please",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 28.9,
+    "tokens": 1845,
+    "reply": "I couldn't find any suitable restaurant options. Let's try again with a different approach.\nCould you please specify a different dish or restaurant name?"
+  },
+  {
+    "id": 13,
+    "text": "a dessert under 150",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 31.5,
+    "tokens": 1869,
+    "reply": "No suitable desserts found under the budget. Let's try again with another option. Do you prefer a light dish under 150?\n\nIf you need help narrowing down the options, let me know and I'll find something."
+  },
+  {
+    "id": 14,
+    "text": "a vegetarian dinner without dairy under 350",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 2,
+    "seconds": 59.4,
+    "tokens": 3866,
+    "reply": "Let's order from **Masala Cafe 68** for a yummy **Veg Dum Biryani (Combo)**, which fits your veg diet and has a spice level of 4. It costs Rs 184 and should be ready within 48 minutes. Would you like to add this to your cart?"
+  },
+  {
+    "id": 15,
+    "text": "chicken biryani for two",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 6,
+    "seconds": 76.7,
+    "tokens": 6335,
+    "reply": "I could not finish that. Please try a simpler request."
+  },
+  {
+    "id": 16,
+    "text": "jain food, gluten free",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 75.8,
+    "tokens": 3008,
+    "reply": "I found several restaurants that match your dietary and budget preferences. Here are a few options:\n\n1. **Dosa Darbar 58** - Offers dishes like Idli Sambar (Large) and Lemon Rice (Special). Their cuisine is South Indian with a rating of 4.7.\n\n2. **Biryani Hub 70** - Features options such as Quinoa Salad and Sprouts Chaat (Special). They serve a healthy cuisine with a rating of 4.7.\n\n3. **Tiffin Hub 10** - Serves dishes like Idli Sambar (Combo), Lemon Rice, and Medu Vada. Their cuisine is also South Indian with a rating of 4.6.\n\n4. **Tadka House 106** - Provides Sprouts Chaat (Regular) and Quinoa Salad. Their cuisine is categorized as healthy with a rating of 4.6.\n\n5. **Biryani Corner 118** - Includes Millet Khichdi and Quinoa Salad (Special). Their cuisine is healthy with a rating of 4.3.\n\nWould you like to view their menus to choose from? If so, please let me know which restaurant(s) you are interested in."
+  },
+  {
+    "id": 17,
+    "text": "chinese food, I am allergic to soy",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 34.5,
+    "tokens": 1929,
+    "reply": "I couldn't find any Chinese restaurants that are suitable for your dietary needs in Pune within 30 minutes. Let's try again with a different cuisine. Do you prefer Indian food instead?"
+  },
+  {
+    "id": 18,
+    "text": "make it two",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 0,
+    "seconds": 18.3,
+    "tokens": 867,
+    "reply": "Which dish would you like to add to the cart?"
+  },
+  {
+    "id": 19,
+    "text": "egg fried rice please",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 27.6,
+    "tokens": 1860,
+    "reply": "I couldn't find any results matching \"egg fried rice\". Could you please specify a cuisine type or another restaurant name?\n"
+  },
+  {
+    "id": 20,
+    "text": "a dessert under 150",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 2,
+    "seconds": 46.2,
+    "tokens": 2989,
+    "reply": "It seems like there are no dessert options fitting your criteria. Let's try adding more constraints. Could you please specify if there are any particular cuisines you prefer or any specific dish types for a dessert?\n"
+  },
+  {
+    "id": 21,
+    "text": "a vegetarian dinner without dairy under 350",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 5,
+    "seconds": 81.5,
+    "tokens": 6467,
+    "reply": "I couldn't find any suitable restaurants within your budget and dietary requirements. Let's try a different approach and search for a vegetarian dinner option within your budget.\n\nCould you please specify if you have any preference for the type of cuisine or a specific dish in mind? If not, I will select one based on what's available."
+  },
+  {
+    "id": 22,
+    "text": "chicken biryani for two",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 61.5,
+    "tokens": 2782,
+    "reply": "I found a couple of restaurants that can serve you. Here are the options:\n\n1. **Tiffin Express 76** - They have a few options, including \"Hyderabadi Chicken Biryani (Combo)\" which is a combo with chicken and vegetable biryani for Rs. 286. It's spicy (level 5) and ready in 28 minutes.\n2. **Royal Corner 4** - They offer \"Hyderabadi Chicken Biryani (Combo)\" for Rs. 228. It's not as spicy as the first option, with a level of 4 and ready in 56 minutes.\n\nWhich one would you like to proceed with? Or do you want to look for another restaurant?"
+  },
+  {
+    "id": 23,
+    "text": "jain food, gluten free",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 27.5,
+    "tokens": 1872,
+    "reply": "No suitable restaurants found based on your preferences. Please try different inputs."
+  },
+  {
+    "id": 24,
+    "text": "chinese food, I am allergic to soy",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 32.8,
+    "tokens": 1923,
+    "reply": "No suitable Chinese restaurants found in your area that match your preferences.\n\nI will now look for any other cuisine that could suit your needs. How about trying some Italian food? It's close to Chinese in terms of spiciness and can be made vegetarian. Would you like to proceed with Italian cuisine?\n"
+  },
+  {
+    "id": 25,
+    "text": "make it two",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 0,
+    "seconds": 21.3,
+    "tokens": 881,
+    "reply": "Sure, I'll assume you want to order two items. Could you please specify what you'd like to order?"
+  },
+  {
+    "id": 26,
+    "text": "egg fried rice please",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 29.9,
+    "tokens": 1853,
+    "reply": "I couldn't find any suitable restaurants within your budget for egg fried rice. Let's try again with something else. Do you have a preference for cuisine or a different dish in mind?"
+  },
+  {
+    "id": 27,
+    "text": "a dessert under 150",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 26.1,
+    "tokens": 1841,
+    "reply": "No suitable desserts found under 150 for your dietary preferences. Please adjust your budget or dietary restrictions."
+  },
+  {
+    "id": 28,
+    "text": "a vegetarian dinner without dairy under 350",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 3,
+    "seconds": 42.4,
+    "tokens": 3920,
+    "reply": "No suitable restaurants found. Let's try again with spicy option removed.\n"
+  },
+  {
+    "id": 29,
+    "text": "chicken biryani for two",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 32.0,
+    "tokens": 1879,
+    "reply": "No suitable restaurant found for chicken biryani within the budget and criteria. Let's try something else.\n\nWhat about a non-veg mutter paratha instead?"
+  },
+  {
+    "id": 30,
+    "text": "jain food, gluten free",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 36.2,
+    "tokens": 1870,
+    "reply": "No suitable dishes found based on your preferences. Please try another query."
+  },
+  {
+    "id": 31,
+    "text": "chinese food, I am allergic to soy",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 0,
+    "seconds": 17.2,
+    "tokens": 878,
+    "reply": "Could you please specify the quantity you want to order?"
+  },
+  {
+    "id": 32,
+    "text": "make it two",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 0,
+    "seconds": 17.2,
+    "tokens": 874,
+    "reply": "One moment, please. What dish would you like to add and make two of it?"
+  },
+  {
+    "id": 33,
+    "text": "egg fried rice please",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 2,
+    "seconds": 36.7,
+    "tokens": 2925,
+    "reply": "It seems all restaurants do not serve your preferences. Let's try again. Do you prefer a specific restaurant?\n"
+  },
+  {
+    "id": 34,
+    "text": "a dessert under 150",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 0,
+    "seconds": 17.9,
+    "tokens": 887,
+    "reply": "Could you specify if you are looking for a particular type of dessert, or should I suggest something within your budget?"
+  },
+  {
+    "id": 35,
+    "text": "a vegetarian dinner without dairy under 350",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 3,
+    "seconds": 48.8,
+    "tokens": 4076,
+    "reply": "I still haven't found any suitable vegetarian dinner options for you in Pune under ₹350. Could you please specify any other cuisine or meal types you might be interested in?"
+  },
+  {
+    "id": 36,
+    "text": "chicken biryani for two",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 2,
+    "seconds": 88.2,
+    "tokens": 4211,
+    "reply": "I found some options for a non-spicy Hyderabadi Chicken Biryani within your budget of ₹500. Here are a few:\n\n1. Grill Darbar 108 (4.6 rating)\n   - Large Biryani: ₹228 (4 minutes)\n   - Regular Biryani: ₹286 (5 minutes)\n\n2. Masala House 60 (4.2 rating)\n   - Special Biryani: ₹231 (50 minutes)\n   - Regular Biryani: ₹231 (68 minutes)\n   - Special Biryani: ₹231 (48 minutes)\n\n3. Sweet Kitchen 36 (3.5 rating)\n   - Combo Biryani: ₹228 (69 minutes)\n   - Large Biryani: ₹343 (69 minutes)\n   - Large Biryani: ₹228 (59 minutes)\n\n4. Tadka Point 84 (3.5 rating)\n   - Biryani: ₹231 (50 minutes)\n   - Large Biryani: ₹277 (63 minutes)\n   - Combo Biryani: ₹277 (48 minutes)\n\n5. Desi House 12 (3.2 rating)\n   - Biryani: ₹409 (34 minutes)\n   - Regular Biryani: ₹341 (34 minutes)\n   - Regular Biryani: ₹272 (26 minutes)\n\nWhich one do you prefer, or do you have another preference? Please let me know and I will proceed with your choice."
+  },
+  {
+    "id": 37,
+    "text": "jain food, gluten free",
+    "passed": false,
+    "failed": [
+      "empty_cart"
+    ],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 91.4,
+    "tokens": 3178,
+    "reply": "Here are some options for Jain food without gluten in Bengaluru. All dishes are rated 4.1 or above and within your budget of ₹500. Please choose from the following restaurants:\n\n1. **Chaat Hub 1**\n   - **Idli Sambar (Combo)**: ₹343 (eta 60 minutes)\n   - **Medu Vada**: ₹286, ₹343 (eta 53/55 minutes)\n   \n2. **Biryani Express 31**\n   - **Rasmalai (Large)**: ₹124 (eta 46 minutes)\n   - **Fruit Custard (Regular)**: ₹156 (eta 51 minutes)\n   - **Peanut Chikki (Special)**: ₹124 (eta 41 minutes)\n\n3. **Tadka Cafe 73**\n   - **Paneer Butter Masala**: ₹409 (eta 42 minutes)\n   - **Jeera Rice (Large)**: ₹341 (eta 32 minutes)\n   - **Jeera Rice (Large)** (Special): ₹409 (eta 34 minutes)\n\n4. **Sweet Corner 85**\n   - **Medu Vada**: ₹341 (eta 23 minutes)\n   - **Idli Sambar**: ₹409 (eta 20 minutes)\n   - **Medu Vada (Combo)**: ₹272 (eta 33 minutes)\n\n5. **Chaat House 49**\n   - **Paneer Butter Masala**: ₹231 (eta 49 minutes)\n   - **Jeera Rice (Large)**: ₹277 (eta 56 minutes)\n   - **Paneer Butter Masala (Regular)**: ₹231 (eta 43 minutes)\n\nPlease let me know which restaurant and dish(s) you would like to add to your cart."
+  },
+  {
+    "id": 38,
+    "text": "chinese food, I am allergic to soy",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 3,
+    "seconds": 50.7,
+    "tokens": 4038,
+    "reply": "I'm unable to find any suitable restaurants for your request. Could you please provide more details or suggest a different cuisine or restaurant name?"
+  },
+  {
+    "id": 39,
+    "text": "make it two",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 0,
+    "seconds": 5.3,
+    "tokens": 869,
+    "reply": "Could you please specify which dish you want to order in two?"
+  },
+  {
+    "id": 40,
+    "text": "egg fried rice please",
+    "passed": true,
+    "failed": [],
+    "violations": 0,
+    "tool_calls": 1,
+    "seconds": 29.0,
+    "tokens": 1866,
+    "reply": "I couldn't find any suitable options matching \"egg fried rice\". Could you please provide more details or another restaurant name?"
+  }
+]

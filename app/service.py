@@ -40,7 +40,7 @@ def search(user, cuisine=None, query=None, veg=None, max_price=None, min_rating=
             if d["restaurant_id"] != r["id"] or violations(d, r, user):
                 continue
             minutes = eta(user, r, d["prep_minutes"])
-            if ((veg and d["veg_type"] != "veg") or (query and query.lower() not in d["name"].lower())
+            if ((veg and d["veg_type"] != "veg") or (query and query.lower() not in f"{r['name']} {d['name']}".lower())
                     or (max_price is not None and d["price"] > max_price)
                     or (max_eta is not None and minutes > max_eta)
                     or (min_spice is not None and d["spice_level"] < min_spice)):

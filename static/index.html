@@ -7,15 +7,15 @@
 <select name="diet"><option value="veg">Veg<option value="nonveg">Non-veg<option value="jain">Jain<option value="eggetarian">Eggetarian</select><input name="allergens" placeholder="Allergens, comma separated"><input name="budget" type="number" value="500" min="1"><button value="signup">Sign up</button></form>
 <div id="app" hidden><main><div id="log"></div><form id="chat"><input id="text" placeholder="Something spicy under ₹300" size="30" required maxlength="500"><button>Send</button></form></main><aside><h3>Cart</h3><div id="cart"></div></aside></div>
 <script>
-let token="";const $=id=>document.getElementById(id);
+let token="",busy=false;const $=id=>document.getElementById(id);
 const add=(box,tag,t)=>{const e=document.createElement(tag);e.textContent=t;box.append(e);e.scrollIntoView();return e};
 const call=(path,body)=>fetch("/api/"+path,{method:body?"POST":"GET",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:body&&JSON.stringify(body)});
 $("auth").onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));b.allergens=b.allergens.split(",").map(s=>s.trim()).filter(Boolean);b.budget=+b.budget;
 const r=await call(e.submitter.value,b),j=await r.json();if(!r.ok)return alert(typeof j.detail=="string"?j.detail:"Check the form: address is needed to sign up.");token=j.token;$("auth").hidden=true;$("app").hidden=false;cart()};
 async function cart(){const c=await(await call("cart")).json(),box=$("cart");box.textContent="";c.items.forEach(i=>add(box,"div",`${i.qty} × ${i.name}  ₹${i.qty*i.price}`));add(box,"b","Total ₹"+c.total)}
-$("chat").onsubmit=async e=>{e.preventDefault();const t=$("text").value,btn=e.submitter;$("text").value="";btn.disabled=true;add($("log"),"p","You: "+t);
+$("chat").onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const t=$("text").value,btn=e.target.querySelector("button");$("text").value="";btn.disabled=true;btn.textContent="Working…";add($("log"),"p","You: "+t);
 try{const reader=(await call("chat",{text:t})).body.getReader(),dec=new TextDecoder();let buf="";
 for(;;){const{value,done}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
-for(const l of lines){const ev=JSON.parse(l);if(ev.type=="tool"){add($("log"),"small",`${ev.ok?"✓":"✗"} ${ev.name} ${ev.args||""}`);cart()}else add($("log"),"p","Genie: "+ev.text)}}}
-catch{add($("log"),"p","Connection lost. Please try again.")}btn.disabled=false;cart()};
+for(const l of lines){const ev=JSON.parse(l);if(ev.type=="tool"){add($("log"),"small",`${ev.ok?"✓":"✗"} ${ev.name} ${ev.args||""}`);cart()}else add($("log"),"p","Genie: "+ev.text.replaceAll("**",""))}}}
+catch{add($("log"),"p","Connection lost. Please try again.")}busy=false;btn.disabled=false;btn.textContent="Send";cart()};
 </script>

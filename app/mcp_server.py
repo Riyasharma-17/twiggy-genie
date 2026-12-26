@@ -68,7 +68,7 @@ def search_restaurants(ctx: Context, cuisine: str | None = None, query: str | No
                        veg: bool | None = None, max_price: int | None = None, min_rating: float | None = None,
                        max_eta_minutes: int | None = None, min_spice: int | None = None) -> list[Restaurant]:
     """Find open restaurants and dishes that are safe for this user. max_price is rupees per dish;
-    min_spice is 0-5 (3 or more is spicy); query matches the dish name."""
+    min_spice is 0-5 (3 or more is spicy); query matches the dish or restaurant name."""
     return run(ctx, service.search, cuisine, query, veg, max_price, min_rating, max_eta_minutes, min_spice)
 
 @mcp.tool()

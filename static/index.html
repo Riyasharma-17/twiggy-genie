@@ -1,21 +1,550 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie</title>
-<style>body{font:15px system-ui;max-width:800px;margin:auto;padding:12px}input,select,button{font:inherit;padding:8px;margin:3px}
-#app{display:flex;gap:12px;flex-wrap:wrap}main{flex:2;min-width:280px}aside{flex:1;min-width:200px}p{white-space:pre-wrap;background:#8882;padding:8px;border-radius:8px}small{display:block;opacity:.7}</style>
-<h2>Twiggy Genie</h2>
-<form id="auth"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password (8+)" minlength="8" required><button value="login">Log in</button><br>
-<small>New here? Fill these too, then Sign up.</small><input name="address" placeholder="Address"><select name="city"><option>Pune<option>Bengaluru<option>Mumbai<option>Delhi<option>Hyderabad<option>Chennai</select>
-<select name="diet"><option value="veg">Veg<option value="nonveg">Non-veg<option value="jain">Jain<option value="eggetarian">Eggetarian</select><input name="allergens" placeholder="Allergens, comma separated"><input name="budget" type="number" value="500" min="1"><button value="signup">Sign up</button></form>
-<div id="app" hidden><main><div id="log"></div><form id="chat"><input id="text" placeholder="Something spicy under ₹300" size="30" required maxlength="500"><button>Send</button></form></main><aside><h3>Cart</h3><div id="cart"></div></aside></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF6EE;
+    --surface: #F0E5D3;
+    --card: #FFFDF9;
+    --ink: #2A1E18;
+    --ink-muted: #6E5B4F;
+    --accent: #B23A2E;
+    --accent-hover: #962E24;
+    --olive: #6B7A3A;
+    --olive-bg: rgba(107, 122, 58, 0.10);
+    --border: rgba(42, 30, 24, 0.12);
+    --radius: 10px;
+    --shadow: 0 4px 18px rgba(42, 30, 24, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .badge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--olive);
+    background: var(--olive-bg);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .subtitle {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  /* Controls */
+  label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+
+  input, select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 13px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(178, 58, 46, 0.12);
+  }
+
+  input::placeholder {
+    color: var(--ink-muted);
+    opacity: 0.65;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #FFFDF9;
+    background: var(--accent);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    padding: 10px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
+  }
+
+  button:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  button.secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border);
+  }
+
+  button.secondary:hover:not(:disabled) {
+    background: #E5D7BF;
+  }
+
+  /* Auth Card */
+  #auth {
+    max-width: 560px;
+    margin: 24px auto 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .auth-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .auth-note {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 16px;
+    color: var(--ink-muted);
+    font-size: 0.78rem;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .auth-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .auth-actions button {
+    flex: 1;
+  }
+
+  /* Main App Layout */
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  #app[hidden] {
+    display: none;
+  }
+
+  /* Chat Column */
+  main {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  #log {
+    padding: 20px;
+    min-height: 400px;
+    max-height: 560px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #log:empty::before {
+    content: "Ask for a dish, cuisine, spice level, or budget — e.g. \"Something spicy under ₹300\".";
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    margin: auto;
+    text-align: center;
+    max-width: 340px;
+    opacity: 0.85;
+  }
+
+  p {
+    white-space: pre-wrap;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    max-width: 88%;
+    line-height: 1.55;
+  }
+
+  p.user {
+    align-self: flex-end;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  p.genie {
+    align-self: flex-start;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  small {
+    display: block;
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    color: var(--olive);
+    background: var(--olive-bg);
+    border-left: 3px solid var(--olive);
+    padding: 5px 10px;
+    border-radius: 0 6px 6px 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  small.err {
+    color: var(--accent);
+    background: rgba(178, 58, 46, 0.08);
+    border-left-color: var(--accent);
+  }
+
+  /* Composer */
+  #chat {
+    display: flex;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  #text {
+    flex: 1;
+  }
+
+  /* Cart Sidebar */
+  aside {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    position: sticky;
+    top: 24px;
+  }
+
+  aside h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #cart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+
+  #cart div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--ink);
+  }
+
+  #cart b {
+    display: block;
+    font-size: 1.02rem;
+    font-weight: 600;
+    padding-top: 12px;
+    margin-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cart-note {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+
+  @media (max-width: 800px) {
+    body { padding: 18px 14px 36px; }
+    #app { grid-template-columns: 1fr; }
+    aside { position: static; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Twiggy Genie</h1>
+    <span class="badge">Fail-Closed MCP</span>
+  </div>
+  <span class="subtitle">AI ordering with deterministic allergen, diet &amp; confirmation gates</span>
+</header>
+
+<form id="auth">
+  <div class="auth-title">Welcome in</div>
+  <div class="auth-note">Log in to continue, or fill your preferences below to sign up.</div>
+
+  <div class="grid-2">
+    <div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required>
+    </div>
+    <div>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="8+ characters" minlength="8" required>
+    </div>
+  </div>
+
+  <div class="auth-actions">
+    <button type="submit" value="login">Log in</button>
+  </div>
+
+  <div class="divider">New here? Set your dietary profile</div>
+
+  <div class="field">
+    <label for="address">Delivery Address</label>
+    <input id="address" name="address" placeholder="Street, area, landmark">
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <label for="city">City</label>
+      <select id="city" name="city">
+        <option>Pune</option>
+        <option>Bengaluru</option>
+        <option>Mumbai</option>
+        <option>Delhi</option>
+        <option>Hyderabad</option>
+        <option>Chennai</option>
+      </select>
+    </div>
+    <div>
+      <label for="diet">Diet</label>
+      <select id="diet" name="diet">
+        <option value="veg">Veg</option>
+        <option value="nonveg">Non-veg</option>
+        <option value="jain">Jain</option>
+        <option value="eggetarian">Eggetarian</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <label for="allergens">Allergens</label>
+      <input id="allergens" name="allergens" placeholder="e.g. peanut, dairy">
+    </div>
+    <div>
+      <label for="budget">Order Budget (&#8377;)</label>
+      <input id="budget" name="budget" type="number" value="500" min="1">
+    </div>
+  </div>
+
+  <div class="auth-actions">
+    <button type="submit" class="secondary" value="signup">Sign up</button>
+  </div>
+</form>
+
+<div id="app" hidden>
+  <main>
+    <div id="log"></div>
+    <form id="chat">
+      <input id="text" placeholder="Something spicy under &#8377;300" required maxlength="500">
+      <button type="submit">Send</button>
+    </form>
+  </main>
+
+  <aside>
+    <h3>Your Cart</h3>
+    <div id="cart"></div>
+    <p class="cart-note">Orders are never placed until you reply <strong>yes</strong> to a preview.</p>
+  </aside>
+</div>
+
 <script>
-let token="",busy=false;const $=id=>document.getElementById(id);
-const add=(box,tag,t)=>{const e=document.createElement(tag);e.textContent=t;box.append(e);e.scrollIntoView();return e};
-const call=(path,body)=>fetch("/api/"+path,{method:body?"POST":"GET",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:body&&JSON.stringify(body)});
-$("auth").onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));b.allergens=b.allergens.split(",").map(s=>s.trim()).filter(Boolean);b.budget=+b.budget;
-const r=await call(e.submitter.value,b),j=await r.json();if(!r.ok)return alert(typeof j.detail=="string"?j.detail:"Check the form: address is needed to sign up.");token=j.token;$("auth").hidden=true;$("app").hidden=false;cart()};
-async function cart(){const c=await(await call("cart")).json(),box=$("cart");box.textContent="";c.items.forEach(i=>add(box,"div",`${i.qty} × ${i.name}  ₹${i.qty*i.price}`));add(box,"b","Total ₹"+c.total)}
-$("chat").onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;const t=$("text").value,btn=e.target.querySelector("button");$("text").value="";btn.disabled=true;btn.textContent="Working…";add($("log"),"p","You: "+t);
-try{const reader=(await call("chat",{text:t})).body.getReader(),dec=new TextDecoder();let buf="";
-for(;;){const{value,done}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
-for(const l of lines){const ev=JSON.parse(l);if(ev.type=="tool"){add($("log"),"small",`${ev.ok?"✓":"✗"} ${ev.name} ${ev.args||""}`);cart()}else add($("log"),"p","Genie: "+ev.text.replaceAll("**",""))}}}
-catch{add($("log"),"p","Connection lost. Please try again.")}busy=false;btn.disabled=false;btn.textContent="Send";cart()};
+let token = "", busy = false;
+const $ = id => document.getElementById(id);
+
+const add = (box, tag, t, cls) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  e.textContent = t;
+  box.append(e);
+  e.scrollIntoView({ behavior: "smooth", block: "end" });
+  return e;
+};
+
+const call = (path, body) => fetch("/api/" + path, {
+  method: body ? "POST" : "GET",
+  headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+  body: body && JSON.stringify(body)
+});
+
+$("auth").onsubmit = async e => {
+  e.preventDefault();
+  const b = Object.fromEntries(new FormData(e.target));
+  b.allergens = b.allergens.split(",").map(s => s.trim()).filter(Boolean);
+  b.budget = +b.budget;
+  const r = await call(e.submitter.value, b);
+  const j = await r.json();
+  if (!r.ok) return alert(typeof j.detail == "string" ? j.detail : "Check the form: address is needed to sign up.");
+  token = j.token;
+  $("auth").hidden = true;
+  $("app").hidden = false;
+  cart();
+};
+
+async function cart() {
+  const c = await (await call("cart")).json();
+  const box = $("cart");
+  box.textContent = "";
+  c.items.forEach(i => add(box, "div", `${i.qty} \u00d7 ${i.name}  \u20b9${i.qty * i.price}`));
+  add(box, "b", "Total \u20b9" + c.total);
+}
+
+$("chat").onsubmit = async e => {
+  e.preventDefault();
+  if (busy) return;
+  busy = true;
+  const t = $("text").value;
+  const btn = e.target.querySelector("button");
+  $("text").value = "";
+  btn.disabled = true;
+  btn.textContent = "Working\u2026";
+  add($("log"), "p", "You: " + t, "user");
+  try {
+    const reader = (await call("chat", { text: t })).body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop();
+      for (const l of lines) {
+        if (!l.trim()) continue;
+        const ev = JSON.parse(l);
+        if (ev.type == "tool") {
+          add($("log"), "small", `${ev.ok ? "\u2713" : "\u2717"} ${ev.name} ${ev.args || ""}`, ev.ok ? "" : "err");
+          cart();
+        } else {
+          add($("log"), "p", "Genie: " + ev.text.replaceAll("**", ""), "genie");
+        }
+      }
+    }
+  } catch {
+    add($("log"), "p", "Connection lost. Please try again.", "genie");
+  }
+  busy = false;
+  btn.disabled = false;
+  btn.textContent = "Send";
+  cart();
+};
 </script>
+</body>
+</html>

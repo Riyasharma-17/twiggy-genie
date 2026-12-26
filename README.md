@@ -36,3 +36,11 @@ Run against the Neon `test` branch via `python -m evals.run`. Safety rules remai
 | API cost | ₹0 | ₹0 | local / free tier |
 
 See `DECISIONS.md` for the full before/after rationale and `evals/RESULTS.md` for raw output.
+
+## Screenshots
+
+### Chat, Live Tool Trace & Confirmation Gate
+![Twiggy Genie chat and cart UI](docs/ui-chat.png)
+
+### Login & Dietary Profile Onboarding
+![Twiggy Genie login and signup UI](docs/ui-login.png)

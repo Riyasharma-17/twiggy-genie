@@ -32,3 +32,10 @@ def test_cart_change_changes_hash():
 
 def test_threshold_is_strictly_above():
     assert not needs_extra_confirmation(2000) and needs_extra_confirmation(2001)
+
+
+def test_search_words():
+    from app.service import matches
+    assert matches("paneer biryanis", "Masala Cafe Paneer Dum Biryani")
+    assert matches("jain lunch", "Dosa Darbar Idli Sambar")
+    assert matches("dessert", "Sweet Corner Gulab Jamun") and not matches("dessert", "Sweet Corner Masala Dosa")

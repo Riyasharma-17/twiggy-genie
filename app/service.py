@@ -25,6 +25,22 @@ def _restaurant(db, rid):
     return db.execute("SELECT * FROM restaurants WHERE id=%s", [rid]).fetchone()
 
 
+FILLER = {"food", "dish", "meal", "lunch", "dinner", "breakfast", "snack", "something", "spicy", "veg",
+          "vegetarian", "jain", "light", "order"}
+SWEETS = ("jamun", "rasmalai", "custard", "chikki", "kheer", "halwa", "ice cream", "brownie", "kulfi", "jalebi", "payasam", "cake", "rasgulla")
+
+
+def matches(query, text):
+    """Every meaningful word must appear; plurals and filler words are ignored."""
+    words = [w.rstrip("s") for w in (query or "").lower().split() if w not in FILLER]
+    text = text.lower()
+    if "dessert" in words or "sweet" in words:
+        words = [w for w in words if w not in ("dessert", "sweet")]
+        if not any(x in text for x in SWEETS):
+            return False
+    return all(w in text for w in words)
+
+
 def search(user, cuisine=None, query=None, veg=None, max_price=None, min_rating=None,
            max_eta=None, min_spice=None, limit=5):
     with connect() as db:
@@ -40,7 +56,7 @@ def search(user, cuisine=None, query=None, veg=None, max_price=None, min_rating=
             if d["restaurant_id"] != r["id"] or violations(d, r, user):
                 continue
             minutes = eta(user, r, d["prep_minutes"])
-            if ((veg and d["veg_type"] != "veg") or (query and query.lower() not in f"{r['name']} {d['name']}".lower())
+            if ((veg and d["veg_type"] != "veg") or not matches(query, f"{r['name']} {r['cuisine']} {d['name']}")
                     or (max_price is not None and d["price"] > max_price)
                     or (max_eta is not None and minutes > max_eta)
                     or (min_spice is not None and d["spice_level"] < min_spice)):

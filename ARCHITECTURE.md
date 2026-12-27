@@ -7,45 +7,13 @@ The core design principle is simple: **the LLM proposes actions, and determinist
 ## Request Flow
 
 ```text
-Web UI (static/index.html) or MCP Client
-        |
-        | Bearer token authentication
-        v
-FastAPI Server (Render free tier)
-  |
-  +-- /api/signup
-  +-- /api/login
-  +-- /api/cart
-  +-- /api/chat (NDJSON streaming)
-  |
-  +-- /mcp (Streamable HTTP, official MCP Python SDK)
-        |
-        | 8 schema-validated tools
-        v
-Agent Loop (app/genie.py)
-  |
-  +-- Groq / Gemini (free tier)
-  |
-  +-- Local Ollama (qwen2.5:3b for evaluations)
-        |
-        v
-Deterministic Service & Rule Layer
-(app/service.py, app/rules.py)
-  |
-  +-- Enforces dietary & allergen exclusions (fail-closed)
-  +-- Checks budget limits & extra-confirmation flags
-  +-- Issues single-use confirmation_id (300s TTL)
-      through preview_order
-        |
-        v
-PostgreSQL (Neon Singapore)
-  |
-  +-- main branch (live application)
-  +-- test branch (isolated evaluations)
-  |
-  +-- 120 restaurants
-  +-- 3,000 dishes
-  +-- Users, carts, orders & confirmations
+Web UI -> /api/chat -> Genie loop (app/genie.py) <-> LLM (Groq, Gemini fallback; Ollama for local evals)
+                              |
+                              | MCP client
+                              v
+Cursor / Inspector ------->  /mcp (8 typed tools, bearer token)
+                              |
+REST /api/* ----------> app/service.py -> app/rules.py -> Postgres (Neon)
 ```
 
 ## Components

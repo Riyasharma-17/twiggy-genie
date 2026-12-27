@@ -2,7 +2,7 @@
 
 ## 1. Safety Rules Live in the Service Layer, Not in the Prompt
 
-**Context:** Twiggy Genie enforces diet hierarchy, strict allergen exclusions, restaurant open status, budget checks, extra confirmation above ?2,000, and single-use `confirmation_id` matching the exact cart.
+**Context:** Twiggy Genie enforces diet hierarchy, strict allergen exclusions, restaurant open status, budget checks, extra confirmation above ₹2,000, and single-use `confirmation_id` matching the exact cart.
 
 **Decision:** All safety invariants live in `app/rules.py` and are enforced in `app/service.py` (with row-level locking on the user row and fail-closed checks at `add_to_cart`, `preview_order`, and `place_order`), rather than relying on system prompt instructions.
 
@@ -10,7 +10,7 @@
 - **Prompts are bypassable:** An LLM can be talked around, hallucinate, or misread an ingredient alias (e.g., *peanuts* vs. *peanut*). Code cannot be persuaded.
 - **Fail-closed guarantees:** If allergen metadata is missing or unknown, `rules.py` blocks the dish by default (`ALLERGEN_UNKNOWN`).
 - **State consistency:** A restaurant can close after a dish is added, or a cart can change after preview. Re-checking inside the database transaction with a single-use, expiring, cart-hashed `confirmation_id` prevents race conditions and stale orders.
-- **Honest limit:** The backend guarantees a fresh preview of the exact cart, not that a human actually saw it�because an external MCP client could call `preview_order` and `place_order` back to back. Genie closes that gap in its own app code with an explicit human "yes" gate.
+- **Honest limit:** The backend guarantees a fresh preview of the exact cart, not that a human actually saw it—because an external MCP client could call `preview_order` and `place_order` back to back. Genie closes that gap in its own app code with an explicit human "yes" gate.
 
 ## 2. Prompt Fix After Baseline Eval (`qwen2.5:3b`, 40 intents)
 
@@ -26,6 +26,6 @@
 | Average tool calls | 1.1 | 1.4 | +0.3 |
 | Average latency | 27.8 s | 41.8 s | +14.0 s |
 | Average tokens | 2043 | 2569 | +526 |
-| API cost | ₹0 | ₹0 | local |
+| API cost | â‚¹0 | â‚¹0 | local |
 
-**Takeaway:** The prompt tweak improved tool follow-through (+0.3 calls/case, +2 passes) without introducing any safety violations. However, a 3B local model pays a noticeable latency and token penalty and still leaves many intents unresolved—confirming that hard safety must stay in deterministic service-layer code (`app/rules.py`, `app/service.py`) and that a stronger hosted model (e.g., Groq/Gemini free tier) is better suited for live chat.
+**Takeaway:** The prompt tweak improved tool follow-through (+0.3 calls/case, +2 passes) without introducing any safety violations. However, a 3B local model pays a noticeable latency and token penalty and still leaves many intents unresolvedâ€”confirming that hard safety must stay in deterministic service-layer code (`app/rules.py`, `app/service.py`) and that a stronger hosted model (e.g., Groq/Gemini free tier) is better suited for live chat.

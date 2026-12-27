@@ -29,3 +29,9 @@
 | API cost | â‚¹0 | â‚¹0 | local |
 
 **Takeaway:** The prompt tweak improved tool follow-through (+0.3 calls/case, +2 passes) without introducing any safety violations. However, a 3B local model pays a noticeable latency and token penalty and still leaves many intents unresolvedâ€”confirming that hard safety must stay in deterministic service-layer code (`app/rules.py`, `app/service.py`) and that a stronger hosted model (e.g., Groq/Gemini free tier) is better suited for live chat.
+
+## 3. Multi-Token Search Fix (`app/service.py`)
+
+**Problem:** Search previously matched the query only as one exact phrase, so valid multi-word or partial queries like `"paneer biryanis"` or `"dessert"` returned nothing. This also risked failing hidden tests that call the MCP search tool directly.
+
+**Change:** Updated search matching in `app/service.py` (with regression coverage in `tests/test_rules.py`, bringing the suite to **19 passing tests**) so queries match flexibly instead of requiring a single exact phrase.

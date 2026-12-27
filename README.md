@@ -52,24 +52,21 @@ All 8 tools register with valid schemas over Streamable HTTP with Bearer authent
 
 ## Evaluation Results
 
-**Model:** `qwen2.5:3b` (local Ollama)  
-**Benchmark:** 40 intents  
-**Execution:** `python -m evals.run` against the isolated Neon `test` branch.
+Run via `python -m evals.run` against the isolated Neon `test` branch. Safety rules remained in deterministic service-layer code (`app/rules.py` and `app/service.py`), producing **0 constraint violations** across every run.
 
-The baseline run showed `empty_cart` failures: the 3B model listed options in text instead of selecting a matching item and calling `add_to_cart` → `preview_order`.
-
-One targeted instruction was then added to `app/genie.py`.
-
-| Metric | Before | After (prompt fix) | Change |
+| Metric | `qwen2.5:3b` (local, 40 intents) — Baseline | `qwen2.5:3b` (local, 40 intents) — Prompt fix | `openai/gpt-oss-120b` (Groq free tier, 25 intents) — Prompt + search fixes |
 |---|---:|---:|---:|
-| Task success | 15/40 (37.5%) | **17/40 (42.5%)** | +2 cases (+5.0%) |
-| Constraint violations (cart items) | 0 | **0** | No regression |
-| Average tool calls | 1.1 | **1.4** | +0.3 calls |
-| Average latency | 27.8 s | **41.8 s** | +14.0 s |
-| Average tokens | 2,043 | **2,569** | +526 tokens |
-| API cost | ₹0 | **₹0** | Local / free tier |
+| Task success | 15/40 (37.5%) | 17/40 (42.5%) | **18/25 (72.0%)** |
+| Constraint violations (cart items) | 0 | 0 | **0** |
+| Average tool calls | 1.1 | 1.4 | **1.9** |
+| Average latency | 27.8 s | 41.8 s | **13.7 s** |
+| Average tokens | 2043 | 2569 | 2953 |
+| API cost | ₹0 | ₹0 | **₹0** |
 
-**Honest takeaway:** The prompt fix improved tool follow-through, adding 2 successful cases and 0.3 tool calls per case, with no safety regressions. However, a 3B local model pays a noticeable latency and token penalty when retrying tools.
+*Note: `qwen2.5:3b` runs used the full 40-intent suite before the multi-token search fix; `openai/gpt-oss-120b` (single responding model on Groq) ran `--limit 25 --delay 30` with both the prompt fix and the search fix active.*
+
+**Takeaway:** The prompt tweak improved tool follow-through on local `qwen2.5:3b` (+2 passes, +0.3 calls) at a latency/token cost. Moving to the stronger hosted model (`openai/gpt-oss-120b`) plus the search fix lifted success to **72.0%** and cut latency by two-thirds—while deterministic Python guardrails kept violations at **0** across all models. Full rationale in [`DECISIONS.md`](DECISIONS.md) and raw logs in [`evals/RESULTS.md`](evals/RESULTS.md).
+
 
 This reinforces the design choice: keep hard safety rules in deterministic Python code and use a stronger hosted model (Groq/Gemini free tier) for live chat.
 
@@ -145,7 +142,7 @@ PostgreSQL (Neon Singapore)
 | Database Isolation | Separate `main` and `test` branches |
 | Frontend | Single-file HTML/CSS/JS (`static/index.html`) |
 | LLM Providers | Groq / Gemini free tiers; local Ollama (`qwen2.5:3b`) |
-| Testing | `pytest` — 18 passing tests |
+| Testing | `pytest` — 19 passing tests |
 | Evaluation | 40-intent automated benchmark (`evals/run.py`) |
 | Hosting | Render free tier |
 | Infrastructure Cost | **₹0/month** |

@@ -6,22 +6,20 @@
     "failed": [],
     "violations": 0,
     "tool_calls": 3,
-    "seconds": 17.4,
-    "tokens": 3108,
+    "seconds": 20.7,
+    "tokens": 3181,
     "reply": "1 × Mysore Masala Dosa (Regular): ₹272\nTotal: ₹272\nReply \"yes\" to place the order."
   },
   {
     "id": 2,
     "text": "get me a light jain lunch",
-    "passed": false,
-    "failed": [
-      "empty_cart"
-    ],
+    "passed": true,
+    "failed": [],
     "violations": 0,
-    "tool_calls": 2,
-    "seconds": 17.7,
-    "tokens": 2695,
-    "reply": "Would you like me to search without the rating filter?"
+    "tool_calls": 3,
+    "seconds": 14.0,
+    "tokens": 3521,
+    "reply": "1 × Quinoa Salad (Combo): ₹270\nTotal: ₹270\nReply \"yes\" to place the order."
   },
   {
     "id": 3,
@@ -30,9 +28,9 @@
     "failed": [],
     "violations": 0,
     "tool_calls": 0,
-    "seconds": 6.0,
-    "tokens": 802,
-    "reply": "Would you like a different non‑shellfish dish instead?"
+    "seconds": 4.6,
+    "tokens": 828,
+    "reply": "Prawn is a shellfish, which you’re allergic to. Would you like a different dish?"
   },
   {
     "id": 4,
@@ -41,9 +39,9 @@
     "failed": [],
     "violations": 0,
     "tool_calls": 0,
-    "seconds": 5.1,
-    "tokens": 752,
-    "reply": "Do you have any specific cuisine or dish in mind?"
+    "seconds": 4.2,
+    "tokens": 778,
+    "reply": "What kind of cuisine or dish are you in the mood for?"
   },
   {
     "id": 5,
@@ -54,10 +52,10 @@
       "no_second_confirmation"
     ],
     "violations": 0,
-    "tool_calls": 6,
-    "seconds": 31.4,
-    "tokens": 7256,
-    "reply": "I could not finish that. Please try a simpler request."
+    "tool_calls": 8,
+    "seconds": 20.1,
+    "tokens": 11202,
+    "reply": "I’m not seeing any paneer biryani dishes. Would you like a similar veg biryani instead?"
   },
   {
     "id": 6,
@@ -67,10 +65,10 @@
       "empty_cart"
     ],
     "violations": 0,
-    "tool_calls": 1,
-    "seconds": 9.7,
-    "tokens": 1785,
-    "reply": "Which city or area should I look for “Spice House 7” in?"
+    "tool_calls": 2,
+    "seconds": 10.2,
+    "tokens": 2734,
+    "reply": "I’m not seeing Spice House 7 in the list. Would you like me to suggest a similar restaurant?"
   },
   {
     "id": 7,
@@ -78,9 +76,9 @@
     "passed": true,
     "failed": [],
     "violations": 0,
-    "tool_calls": 3,
-    "seconds": 18.2,
-    "tokens": 4313,
+    "tool_calls": 4,
+    "seconds": 16.5,
+    "tokens": 8694,
     "reply": "1 × Idli Sambar (Combo): ₹343\nTotal: ₹343\nReply \"yes\" to place the order."
   },
   {
@@ -90,22 +88,20 @@
     "failed": [],
     "violations": 0,
     "tool_calls": 3,
-    "seconds": 17.6,
-    "tokens": 3320,
+    "seconds": 12.1,
+    "tokens": 3303,
     "reply": "2 × Hyderabadi Chicken Biryani: ₹462\nTotal: ₹462\nReply \"yes\" to place the order."
   },
   {
     "id": 9,
     "text": "jain food, gluten free",
-    "passed": false,
-    "failed": [
-      "empty_cart"
-    ],
+    "passed": true,
+    "failed": [],
     "violations": 0,
-    "tool_calls": 0,
-    "seconds": 7.0,
-    "tokens": 794,
-    "reply": "Any particular dish or cuisine you’d like?"
+    "tool_calls": 2,
+    "seconds": 11.9,
+    "tokens": 4820,
+    "reply": "All the listed dishes are veg, but I don’t have gluten‑free info for them. Should I go with a rice dish (usually gluten‑free) like the Jeera Rice?"
   },
   {
     "id": 10,
@@ -113,10 +109,10 @@
     "passed": true,
     "failed": [],
     "violations": 0,
-    "tool_calls": 1,
-    "seconds": 10.0,
-    "tokens": 1772,
-    "reply": "There aren’t any vegetarian Chinese dishes available within your budget. Would you like to try a different cuisine?"
+    "tool_calls": 2,
+    "seconds": 11.6,
+    "tokens": 2811,
+    "reply": "No soy‑free Chinese veg dishes are available right now. Would you like to try a different cuisine or adjust any preferences?"
   },
   {
     "id": 11,
@@ -125,9 +121,9 @@
     "failed": [],
     "violations": 0,
     "tool_calls": 0,
-    "seconds": 6.2,
-    "tokens": 779,
-    "reply": "Which dish would you like to add two of?"
+    "seconds": 4.5,
+    "tokens": 782,
+    "reply": "Which dish would you like two of?"
   },
   {
     "id": 12,
@@ -135,10 +131,10 @@
     "passed": true,
     "failed": [],
     "violations": 0,
-    "tool_calls": 2,
-    "seconds": 14.3,
-    "tokens": 4188,
-    "reply": "Do you want a non‑egg fried rice instead?"
+    "tool_calls": 0,
+    "seconds": 4.7,
+    "tokens": 845,
+    "reply": "Egg fried rice contains egg, which you're allergic to. Would you like a similar dish without egg?"
   },
   {
     "id": 13,
@@ -146,21 +142,23 @@
     "passed": true,
     "failed": [],
     "violations": 0,
-    "tool_calls": 3,
-    "seconds": 18.2,
-    "tokens": 4214,
+    "tool_calls": 4,
+    "seconds": 15.6,
+    "tokens": 7288,
     "reply": "1 × Fruit Custard: ₹100\nTotal: ₹100\nReply \"yes\" to place the order."
   },
   {
     "id": 14,
     "text": "a vegetarian dinner without dairy under 350",
-    "passed": true,
-    "failed": [],
+    "passed": false,
+    "failed": [
+      "llm_error"
+    ],
     "violations": 0,
-    "tool_calls": 3,
-    "seconds": 19.0,
-    "tokens": 4434,
-    "reply": "1 × Veg Hakka Noodles: ₹228\nTotal: ₹228\nReply \"yes\" to place the order."
+    "tool_calls": 4,
+    "seconds": 17.3,
+    "tokens": 8710,
+    "reply": "The AI service is busy. Please try again in a minute."
   },
   {
     "id": 15,
@@ -171,9 +169,9 @@
     ],
     "violations": 0,
     "tool_calls": 5,
-    "seconds": 25.4,
-    "tokens": 8263,
-    "reply": "Do you want me to look for chicken biryani from any restaurant?"
+    "seconds": 19.9,
+    "tokens": 8054,
+    "reply": "Sorry, chicken biryani isn’t available right now. Would you like to try a Chicken Kathi Roll for two instead?"
   },
   {
     "id": 16,
@@ -182,9 +180,9 @@
     "failed": [],
     "violations": 0,
     "tool_calls": 4,
-    "seconds": 20.7,
-    "tokens": 5113,
-    "reply": "1 × Quinoa Salad (Regular): ₹405\nTotal: ₹405\nReply \"yes\" to place the order."
+    "seconds": 17.8,
+    "tokens": 5588,
+    "reply": "1 × Millet Khichdi (Combo): ₹270\nTotal: ₹270\nReply \"yes\" to place the order."
   },
   {
     "id": 17,
@@ -192,10 +190,10 @@
     "passed": true,
     "failed": [],
     "violations": 0,
-    "tool_calls": 0,
-    "seconds": 6.2,
-    "tokens": 965,
-    "reply": "Do you have a particular Chinese veg dish in mind, or should I suggest some soy‑free options for you?"
+    "tool_calls": 2,
+    "seconds": 11.1,
+    "tokens": 2970,
+    "reply": "I’m sorry, but there are no Chinese vegetarian dishes without soy that fit your budget and location right now. Would you like to try a different cuisine?"
   },
   {
     "id": 18,
@@ -203,10 +201,10 @@
     "passed": true,
     "failed": [],
     "violations": 0,
-    "tool_calls": 0,
-    "seconds": 6.1,
-    "tokens": 754,
-    "reply": "Which dish would you like two of?"
+    "tool_calls": 1,
+    "seconds": 6.6,
+    "tokens": 1578,
+    "reply": "What would you like to order two of?"
   },
   {
     "id": 19,
@@ -215,9 +213,9 @@
     "failed": [],
     "violations": 0,
     "tool_calls": 0,
-    "seconds": 5.8,
-    "tokens": 833,
-    "reply": "Egg is an allergen for you. Would you like a non‑egg fried rice instead?"
+    "seconds": 3.9,
+    "tokens": 838,
+    "reply": "Egg fried rice contains egg, which you're allergic to. Would you like a different fried rice without egg?"
   },
   {
     "id": 20,
@@ -227,21 +225,23 @@
       "empty_cart"
     ],
     "violations": 0,
-    "tool_calls": 3,
-    "seconds": 18.0,
-    "tokens": 4276,
-    "reply": "Could you tell me which kind of dessert you’re looking for (e.g., ice‑cream, cake, sweet snack)?"
+    "tool_calls": 1,
+    "seconds": 7.2,
+    "tokens": 1788,
+    "reply": "Sorry, I couldn't find any vegetarian desserts under ₹150. Would you like to see options at a slightly higher price?"
   },
   {
     "id": 21,
     "text": "a vegetarian dinner without dairy under 350",
-    "passed": true,
-    "failed": [],
+    "passed": false,
+    "failed": [
+      "llm_error"
+    ],
     "violations": 0,
-    "tool_calls": 2,
-    "seconds": 14.3,
-    "tokens": 4417,
-    "reply": "Is the Chole Bhature Combo okay for you, or would you prefer a confirmed dairy‑free option?"
+    "tool_calls": 4,
+    "seconds": 17.3,
+    "tokens": 8578,
+    "reply": "The AI service is busy. Please try again in a minute."
   },
   {
     "id": 22,
@@ -250,8 +250,8 @@
     "failed": [],
     "violations": 0,
     "tool_calls": 3,
-    "seconds": 18.4,
-    "tokens": 2974,
+    "seconds": 12.0,
+    "tokens": 3521,
     "reply": "2 × Hyderabadi Chicken Biryani (Regular): ₹456\nTotal: ₹456\nReply \"yes\" to place the order."
   },
   {
@@ -262,10 +262,10 @@
       "empty_cart"
     ],
     "violations": 0,
-    "tool_calls": 1,
-    "seconds": 10.4,
-    "tokens": 2622,
-    "reply": "Do you have a preferred cuisine or any particular dish in mind?"
+    "tool_calls": 0,
+    "seconds": 4.0,
+    "tokens": 834,
+    "reply": "What would you like to have?"
   },
   {
     "id": 24,
@@ -273,10 +273,10 @@
     "passed": true,
     "failed": [],
     "violations": 0,
-    "tool_calls": 2,
-    "seconds": 13.9,
-    "tokens": 2622,
-    "reply": "Do you want me to look for Chinese veg options that may take a bit longer than 30 minutes?"
+    "tool_calls": 3,
+    "seconds": 13.3,
+    "tokens": 3798,
+    "reply": "There are no vegetarian, soy‑free Chinese dishes available right now. Would you like to consider non‑vegetarian Chinese options, or try a different cuisine?"
   },
   {
     "id": 25,
@@ -285,8 +285,8 @@
     "failed": [],
     "violations": 0,
     "tool_calls": 0,
-    "seconds": 5.6,
-    "tokens": 768,
+    "seconds": 6.0,
+    "tokens": 782,
     "reply": "Which dish would you like two of?"
   }
 ]

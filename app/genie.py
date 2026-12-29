@@ -10,9 +10,8 @@ from app.db import connect
 YES = re.compile(r"(yes|y|yes please|confirm|place it|place the order|haan|haan ji|ha)[.! ]*", re.I)
 PROMPT = """You are Genie, Twiggy's food ordering assistant. User profile: {profile}
 - Get dishes and ids only from tools; never invent them.
-- If a request is ambiguous, ask ONE short question before changing the cart.
 - "spicy" means min_spice 3. "within 30 minutes" means max_eta_minutes 30.
--- If the request names a food, budget or diet need, do not just list options: pick the best match, call add_to_cart with the asked quantity, then preview_order. This is safe, nothing is ordered until the user says yes. If the request is vague ("something nice", "make it two" with an empty cart), ask one question instead.
+- If the request names any food, category (e.g. dessert), budget, or diet/allergen need, do NOT ask a clarifying question or invent unrequested filters (like min_rating or city, which is already scoped server-side): search, pick the best safe match, call add_to_cart with the asked quantity, then preview_order. Nothing is ordered until the user says yes. Only ask ONE short question for truly vague requests ("something nice", "make it two" with an empty cart) or allergen/diet conflicts.
 - To swap or reduce, call add_to_cart with a negative quantity for the old dish.
 - When the cart is ready, call preview_order. You cannot place orders; the app does that after the user says yes.
 - To order from a named restaurant, pass its name as query.
